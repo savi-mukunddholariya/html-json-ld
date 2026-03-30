@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event & Local Business - JSON-LD Schema</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .card {
+            background-color: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .event-date {
+            background-color: #e74c3c;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 4px;
+            display: inline-block;
+            margin: 10px 0;
+            font-weight: bold;
+        }
+        .location {
+            background-color: #3498db;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 4px;
+            display: inline-block;
+            margin: 5px 0;
+        }
+    </style>
+
+    <!-- JSON-LD Schema for Event -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "name": "Tech Conference 2026",
+        "description": "Annual technology conference featuring industry experts",
+        "startDate": "2026-06-15T09:00:00",
+        "endDate": "2026-06-17T17:00:00",
+        "location": {
+            "@type": "Place",
+            "name": "Convention Center",
+            "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "123 Main Street",
+                "addressLocality": "San Francisco",
+                "addressRegion": "CA",
+                "postalCode": "94105",
+                "addressCountry": "US"
+            }
+        },
+        "organizer": {
+            "@type": "Organization",
+            "name": "Tech Events Inc.",
+            "url": "https://example.com"
+        },
+        "ticketRequired": true,
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode"
+    }
+    </script>
+
+    <!-- JSON-LD Schema for LocalBusiness -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "name": "Downtown Coffee Shop",
+        "image": "https://example.com/images/coffee-shop.jpg",
+        "description": "Cozy coffee shop with excellent espresso",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "456 Oak Avenue",
+            "addressLocality": "Portland",
+            "addressRegion": "OR",
+            "postalCode": "97201",
+            "addressCountry": "US"
+        },
+        "telephone": "+1-503-555-0123",
+        "url": "https://example.com/coffee-shop",
+        "priceRange": "$$",
+        "openingHoursSpecification": [
+            {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+                "opens": "07:00",
+                "closes": "18:00"
+            },
+            {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": ["Saturday", "Sunday"],
+                "opens": "08:00",
+                "closes": "17:00"
+            }
+        ],
+        "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "4.7",
+            "reviewCount": "156"
+        },
+        "sameAs": [
+            "https://www.facebook.com/downtowncoffeeshop",
+            "https://twitter.com/dtcoffeeshop"
+        ]
+    }
+    </script>
+
+</head>
+<body>
+    <h1>Event & Local Business Examples</h1>
+
+    <div class="card">
+        <h2>Tech Conference 2026</h2>
+        
+        <div class="event-date">📅 June 15-17, 2026</div>
+        
+        <div class="location">📍 San Francisco, CA</div>
+        
+        <p><strong>Organizer:</strong> Tech Events Inc.</p>
+        <p><strong>Description:</strong> Annual technology conference featuring industry experts</p>
+        <p><strong>Location:</strong> Convention Center, 123 Main Street, San Francisco, CA 94105</p>
+        <p><strong>Attendance Mode:</strong> In-Person</p>
+        <p><strong>Tickets:</strong> Required</p>
+        <p><strong>Status:</strong> Scheduled</p>
+    </div>
+
+    <div class="card">
+        <h2>Downtown Coffee Shop</h2>
+        
+        <div class="location">📍 Portland, OR</div>
+        
+        <p><strong>Description:</strong> Cozy coffee shop with excellent espresso</p>
+        <p><strong>Address:</strong> 456 Oak Avenue, Portland, OR 97201</p>
+        <p><strong>Phone:</strong> +1-503-555-0123</p>
+        <p><strong>Price Range:</strong> $$ (Moderate)</p>
+        
+        <h3>Hours</h3>
+        <ul>
+            <li><strong>Mon-Fri:</strong> 7:00 AM - 6:00 PM</li>
+            <li><strong>Sat-Sun:</strong> 8:00 AM - 5:00 PM</li>
+        </ul>
+        
+        <p><strong>Rating:</strong> ⭐ 4.7/5 (156 reviews)</p>
+        
+        <p><strong>Social Media:</strong></p>
+        <ul>
+            <li>Facebook: downtowncoffeeshop</li>
+            <li>Twitter: @dtcoffeeshop</li>
+        </ul>
+    </div>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product with JSON-LD Schema</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .product-card {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .price {
+            font-size: 24px;
+            color: #27ae60;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        .rating {
+            color: #f39c12;
+            margin: 10px 0;
+        }
+    </style>
+
+    <!-- JSON-LD Schema for Product -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org/",
+        "@type": "Product",
+        "name": "Premium Wireless Headphones",
+        "image": "https://example.com/images/headphones.jpg",
+        "description": "High-quality wireless headphones with noise cancellation",
+        "brand": {
+            "@type": "Brand",
+            "name": "AudioTech"
+        },
+        "offers": {
+            "@type": "Offer",
+            "url": "https://example.com/product/headphones",
+            "priceCurrency": "USD",
+            "price": "199.99",
+            "availability": "https://schema.org/InStock"
+        },
+        "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "4.5",
+            "reviewCount": "248"
+        }
+    }
+    </script>
+
+    <!-- JSON-LD Schema for Review -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org/",
+        "@type": "Review",
+        "reviewRating": {
+            "@type": "Rating",
+            "ratingValue": "5"
+        },
+        "author": {
+            "@type": "Person",
+            "name": "Sarah Johnson"
+        },
+        "reviewBody": "Excellent quality and amazing sound. Highly recommended!",
+        "datePublished": "2026-03-25"
+    }
+    </script>
+
+</head>
+<body>
+    <div class="product-card">
+        <h1>Premium Wireless Headphones</h1>
+        
+        <p><strong>Brand:</strong> AudioTech</p>
+        
+        <div class="rating">
+            ⭐ 4.5/5 (248 reviews)
+        </div>
+        
+        <p>High-quality wireless headphones with noise cancellation</p>
+        
+        <div class="price">$199.99</div>
+        
+        <p><strong>Availability:</strong> In Stock</p>
+        
+        <h2>Customer Review</h2>
+        <p>
+            <strong>Sarah Johnson:</strong> "Excellent quality and amazing sound. Highly recommended!"
+        </p>
+        <p><em>Posted: March 25, 2026</em></p>
+    </div>
+</body>
+</html>
